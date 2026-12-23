@@ -1,0 +1,156 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #f4f0e7;
+  --color-paper-deep: #e8e1d3;
+  --color-surface: #fbf9f4;
+  --color-ink: #181614;
+  --color-ink-soft: #3b3832;
+  --color-muted: #6e685e;
+  --color-line: #d9d1c2;
+  --color-line-strong: #b6ad9c;
+  --color-accent: #c2410c;
+  /* Solid accent backgrounds that always carry white text (same in both themes). */
+  --color-accent-solid: #c2410c;
+  --color-accent-deep: #9c3110;
+  --color-accent-soft: #f6ddd0;
+  --color-moss: #3f6b55;
+  --color-moss-soft: #e1ece4;
+  /* Fixed dark surfaces (footer, comments CTA, form panel) — not inverted in dark theme. */
+  --color-night: #181614;
+  --color-cream: #f4f0e7;
+
+  --animate-enter: enter 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-pop: pop 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pop {
+    0% {
+      opacity: 0;
+      transform: scale(0.97) translateY(-6px);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+}
+
+@layer base {
+  html {
+    /* No global smooth scrolling: it delays Next.js router scroll restoration
+       on navigation. Smooth behavior is opted into per interaction instead. */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Dark palette: set before paint by the inline script in the root layout. */
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --color-paper: #131210;
+    --color-paper-deep: #201d19;
+    --color-surface: #1a1816;
+    --color-ink: #f4f0e7;
+    --color-ink-soft: #d8d1c5;
+    --color-muted: #a69f94;
+    --color-line: #302c27;
+    --color-line-strong: #514a41;
+    --color-accent: #ff8a5c;
+    --color-accent-solid: #c2410c;
+    --color-accent-deep: #a03a15;
+    --color-accent-soft: #3a1e14;
+    --color-moss: #8fd6b0;
+    --color-moss-soft: #172c22;
+  }
+
+  /* Theme toggle swaps the two icons purely in CSS, so SSR markup never mismatches. */
+  .theme-icon-dark {
+    display: none;
+  }
+
+  [data-theme='dark'] .theme-icon-light {
+    display: none;
+  }
+
+  [data-theme='dark'] .theme-icon-dark {
+    display: inline-block;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  button,
+  a,
+  input,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Fine dotted paper grid used behind the hero. */
+/* Shared-element morph from a feed card title to the post headline (React 19 ViewTransition). */
+::view-transition-group(.morph) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-line) 62%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-line) 62%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@utility text-pretty-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
