@@ -1,10 +1,12 @@
 # Placeholder — a JSONPlaceholder post explorer
 
+[![CI](https://github.com/ulan31/cyberyozh-test-task/actions/workflows/ci.yml/badge.svg)](https://github.com/ulan31/cyberyozh-test-task/actions/workflows/ci.yml)
+
 A small editorial-style publication built with **Next.js 16.5.3**, **App Router**, **Cache Components**, **React 19** and **strict TypeScript**. It reads posts and comments from [jsonplaceholder.typicode.com](https://jsonplaceholder.typicode.com/), paginates them twelve at a time, and lets readers post comments through an optimistic Server Function form.
 
 Built as a test task for CyberYozh — with a focus on the non-standard routing, modern Next.js 16 rendering, accessible progressive enhancement, tests and a production-ready Docker image.
 
-**Live demo:** <https://cyberyozh-test-task.vercel.app> (production deployment on Vercel; canonical/OG URLs automatically use the production domain through Vercel system env vars).
+**Live demo:** <https://cyberyozh-test-task.vercel.app> · **Source:** <https://github.com/ulan31/cyberyozh-test-task> (production deployment on Vercel; canonical/OG URLs automatically use the production domain through Vercel system env vars).
 
 ![Home page](docs/preview-home.png)
 
@@ -300,7 +302,7 @@ docker compose up --build
 
 [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) runs lint, typecheck, coverage tests, all four Playwright projects (against the local mock), builds the Docker image (real API at build) and smoke-tests `/api/health` in the running container.
 
-> Local note: the Docker daemon was not available in the authoring environment, so the image was not built locally. The runtime stage mirrors `scripts/start-standalone.mjs`, which is exercised by the production build and Playwright; the CI workflow performs the actual Docker build and healthcheck smoke test.
+> Local note: the Docker daemon was not available in the authoring environment, so the image was not built locally. The runtime stage mirrors `scripts/start-standalone.mjs`, which is exercised by the production build and Playwright; the GitHub Actions CI run builds the Docker image and passes the container `/api/health` smoke test.
 
 ---
 
